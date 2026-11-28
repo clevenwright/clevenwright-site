@@ -35,6 +35,15 @@ export default function Contact() {
             <a href="https://www.provemastery.ai" target="_blank" rel="noopener noreferrer">
               ProveMastery
             </a>
+            <a href="https://loudporch.com" target="_blank" rel="noopener noreferrer">
+              LoudPorch
+            </a>
+            <a href="https://trendcast360.com" target="_blank" rel="noopener noreferrer">
+              TrendCast360
+            </a>
+            <a href="https://shoulderowl.com" target="_blank" rel="noopener noreferrer">
+              ShoulderOwl
+            </a>
           </div>
         </div>
       </div>

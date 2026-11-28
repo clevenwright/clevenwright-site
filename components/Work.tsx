@@ -98,6 +98,45 @@ export default function Work() {
             </div>
           </a>
           <a
+            href="https://loudporch.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              Loud<span style={{ color: "#ff7a1a" }}>Porch</span>
+            </div>
+            <div className="venture-desc">
+              Live now, for invited hosts. A live show studio in your browser: the host starts a show and sends one guest link. Guests join from a computer or phone browser with no app and no account, and the host records with one click that tells everyone.
+            </div>
+          </a>
+          <a
+            href="https://trendcast360.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              TrendCast<span className="accent-b">360</span>
+            </div>
+            <div className="venture-desc">
+              Coming soon. Plans, writes and makes posts and short videos in your brand voice, backed by real research on who each piece is for. It checks every piece against your brand, and nothing posts until you approve it.
+            </div>
+          </a>
+          <a
+            href="https://shoulderowl.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              Shoulder<span className="accent-v">Owl</span>
+            </div>
+            <div className="venture-desc">
+              Coming soon. Listens to your calls and meetings and coaches you in real time on your screen. When you need backup, its AI speaks up with the facts you gave it.
+            </div>
+          </a>
+          <a
             href="https://www.empoweringk12.com"
             target="_blank"
             rel="noopener noreferrer"
