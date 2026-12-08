@@ -29,11 +29,26 @@ export default function Contact() {
             <a href="https://revthunder.com" target="_blank" rel="noopener noreferrer">
               RevThunder
             </a>
+            <a href="https://loudporch.com" target="_blank" rel="noopener noreferrer">
+              LoudPorch
+            </a>
             <a href="https://www.soulanthem.ai" target="_blank" rel="noopener noreferrer">
               SoulAnthem
             </a>
             <a href="https://www.provemastery.ai" target="_blank" rel="noopener noreferrer">
               ProveMastery
+            </a>
+            <a href="https://trendcast360.com" target="_blank" rel="noopener noreferrer">
+              TrendCast360
+            </a>
+            <a href="https://shoulderowl.com" target="_blank" rel="noopener noreferrer">
+              ShoulderOwl
+            </a>
+            <a href="https://watchmesell.com" target="_blank" rel="noopener noreferrer">
+              WatchMeSell
+            </a>
+            <a href="https://bookawake.com" target="_blank" rel="noopener noreferrer">
+              Bookawake
             </a>
           </div>
         </div>
