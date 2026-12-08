@@ -67,8 +67,8 @@ export default function Work() {
               Rev<span style={{ color: "#22D3EE" }}>Thunder</span>
             </div>
             <div className="venture-desc">
-              Live now. Our partner and revenue platform. Sales partners, affiliates and agencies join free, earn commission
-              on sales we collect, and get a ready-made sales kit for each product.
+              Live now, by invitation. The revenue platform for approved sales partners, affiliates and agencies. It
+              finds companies that fit, tells each seller who to reach and what to say, and tracks every deal and commission.
             </div>
           </a>
           <a
