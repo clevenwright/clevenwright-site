@@ -67,8 +67,21 @@ export default function Work() {
               Rev<span style={{ color: "#22D3EE" }}>Thunder</span>
             </div>
             <div className="venture-desc">
-              Live now. Our partner and revenue platform. Sales partners, affiliates and agencies join free, earn commission
-              on sales we collect, and get a ready-made sales kit for each product.
+              Live now, by invitation. The revenue platform for approved sales partners, affiliates and agencies. It
+              finds companies that fit, tells each seller who to reach and what to say, and tracks every deal and commission.
+            </div>
+          </a>
+          <a
+            href="https://loudporch.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              Loud<span style={{ color: "#ff7a1a" }}>Porch</span>
+            </div>
+            <div className="venture-desc">
+              Live now. A live show studio in the browser for shows, interviews and podcasts. Guests join from one link with nothing to install, every person is recorded in full quality, and AI guests can join alongside people.
             </div>
           </a>
           <a
@@ -81,7 +94,7 @@ export default function Work() {
               Soul<span className="accent-a">Anthem</span>
             </div>
             <div className="venture-desc">
-              A voice-driven companion for building real self-belief, grounded in the science of self-efficacy.
+              Live now. A voice-driven companion for building real self-belief, grounded in the science of self-efficacy.
             </div>
           </a>
           <a
@@ -94,7 +107,59 @@ export default function Work() {
               Prove<span className="accent-p">Mastery</span>
             </div>
             <div className="venture-desc">
-              An AI learning platform that does not just teach. It proves genuine mastery and maintains it over time.
+              Coming soon. An AI learning platform that does not just teach. It proves genuine mastery and maintains it over time.
+            </div>
+          </a>
+          <a
+            href="https://trendcast360.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              TrendCast<span style={{ color: "#7c5cff" }}>360</span>
+            </div>
+            <div className="venture-desc">
+              Coming soon. Plans, writes and makes on-brand posts and short videos for a business, checks every piece against the brand, and posts nothing until the owner approves it.
+            </div>
+          </a>
+          <a
+            href="https://shoulderowl.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              Shoulder<span style={{ color: "#2b7bd6" }}>Owl</span>
+            </div>
+            <div className="venture-desc">
+              Coming soon. The AI that rides on your shoulder: it listens to calls and meetings, coaches in real time on screen, and speaks up with the facts you gave it when you need backup.
+            </div>
+          </a>
+          <a
+            href="https://watchmesell.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              WatchMe<span style={{ color: "#c9961a" }}>Sell</span>
+            </div>
+            <div className="venture-desc">
+              Coming soon. Salespeople record a short pitch and share their own reel, so businesses can watch them sell before they ever call. Free for salespeople, with the real pay deal shown on every job.
+            </div>
+          </a>
+          <a
+            href="https://bookawake.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="venture"
+          >
+            <div className="venture-name">
+              Book<span style={{ color: "#d9960c" }}>awake</span>
+            </div>
+            <div className="venture-desc">
+              Coming soon. Read, listen and talk with a book in the author&apos;s own words. Every answer comes from the author&apos;s approved book and shows the passage it came from.
             </div>
           </a>
           <a
