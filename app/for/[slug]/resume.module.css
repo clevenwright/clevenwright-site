@@ -410,6 +410,9 @@
   font: 400 12px/1.5 var(--sans);
   color: var(--muted);
 }
+.privacy a {
+  color: var(--muted);
+}
 
 /* link not active */
 .gone {

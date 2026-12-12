@@ -5,9 +5,20 @@ import { useState } from "react";
 import { LENSES, LENS_LABELS, type LensKey, type ResumeLink } from "@/lib/resumeTypes";
 import styles from "./resume.module.css";
 
-// The privacy line about open alerts. Legal writes it (asked through PMO);
-// until their words arrive it stays empty and nothing is shown.
-const PRIVACY_NOTE: string | null = null;
+// Page lines from Legal (END-LEG-GTM-1237). They stay true only while this
+// page sets no cookies, uses no browser storage, loads no analytics or
+// third-party scripts, and the open report carries just the link name.
+const PUBLIC_EMAIL = "cwright@pyrigen.com";
+
+function privacyNote(greeting?: string | null): string {
+  const first = greeting?.trim().split(/\s+/)[0];
+  const made = first ? `Made for ${first}. ` : "";
+  return (
+    `${made}When this page is opened, Cleven gets a note with the date and time so he can follow up. ` +
+    `This page uses no cookies or tracking tools and collects nothing else about you. ` +
+    `Questions, or want this page taken down? Email `
+  );
+}
 
 export default function ResumeView({ link }: { link: ResumeLink }) {
   const { content } = link;
@@ -194,7 +205,10 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
             Cleven Wright{content.location ? ` · ${content.location}` : ""}
           </span>
         </div>
-        {PRIVACY_NOTE && <p className={styles.privacy}>{PRIVACY_NOTE}</p>}
+        <p className={styles.privacy}>
+          {privacyNote(link.greeting)}
+          <a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>.
+        </p>
       </footer>
     </div>
   );
