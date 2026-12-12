@@ -32,8 +32,22 @@ function hex(v?: string): string | undefined {
   return v && /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : undefined;
 }
 
-export default function ResumeView({ link }: { link: ResumeLink }) {
+// Footer words (Legal END-LEG-GTM-1456). The longer line shows only when
+// tracking v2 is on for this visit, so the footer always matches what is kept.
+const FOOTER_V1 = "This page counts visits.";
+const FOOTER_V2 =
+  "This page records visits and clicks, plus the site you came from, your device type, your state and time on the page.";
+
+export default function ResumeView({ link, visitId }: { link: ResumeLink; visitId: string | null }) {
   const { content } = link;
+  // Reports which item was tapped (v2 only). Sends the item name and the
+  // server-made visit id; nothing about the device or person.
+  const tap = (item: string) => () => {
+    if (!visitId) return;
+    const data = JSON.stringify({ slug: link.slug, visit_id: visitId, item });
+    if (navigator.sendBeacon) navigator.sendBeacon("/api/for/click", new Blob([data], { type: "application/json" }));
+    else void fetch("/api/for/click", { method: "POST", headers: { "content-type": "application/json" }, body: data, keepalive: true }).catch(() => {});
+  };
   const linkedin = https(content.contact.linkedin);
   const available = LENSES.filter((k) => content.lenses?.[k]);
   const first: LensKey = content.lenses[link.lens] ? link.lens : available[0];
@@ -85,7 +99,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                   Contact Cleven
                 </a>
                 {linkedin && (
-                  <a className={styles.btnGhost} href={linkedin} target="_blank" rel="noopener noreferrer">
+                  <a className={styles.btnGhost} href={linkedin} target="_blank" rel="noopener noreferrer" onClick={tap("linkedin")}>
                     LinkedIn
                   </a>
                 )}
@@ -186,7 +200,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                     "--tb": hex(p.tile) ?? "#101826",
                   } as React.CSSProperties;
                   return (
-                  <a key={p.name} href={url} style={style} target="_blank" rel="noopener noreferrer">
+                  <a key={p.name} href={url} style={style} target="_blank" rel="noopener noreferrer" onClick={tap(p.name)}>
                     <div className={styles.hd}>
                       {logo && (
                         <span className={styles.tile}>
@@ -214,19 +228,19 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
             </div>
             <div className={styles.links}>
               {content.contact.phone && (
-                <a href={`tel:${content.contact.phone.replace(/[^0-9+]/g, "")}`}>
+                <a href={`tel:${content.contact.phone.replace(/[^0-9+]/g, "")}`} onClick={tap("phone")}>
                   <small>Phone</small>
                   {content.contact.phone}
                 </a>
               )}
               {content.contact.email && (
-                <a href={`mailto:${content.contact.email}`}>
+                <a href={`mailto:${content.contact.email}`} onClick={tap("email")}>
                   <small>Email</small>
                   {content.contact.email}
                 </a>
               )}
               {linkedin && (
-                <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                <a href={linkedin} target="_blank" rel="noopener noreferrer" onClick={tap("linkedin")}>
                   <small>LinkedIn</small>
                   {linkedin.replace(/^https?:\/\/(www\.)?/, "")}
                 </a>
@@ -244,7 +258,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
               clevenwright.com
             </Link>
           </span>
-          <span>This page counts visits.</span>
+          <span>{visitId ? FOOTER_V2 : FOOTER_V1}</span>
         </div>
       </footer>
     </div>

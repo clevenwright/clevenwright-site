@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { notFound } from "next/navigation";
-import { getResumeLink } from "@/lib/resumeLinks";
+import { getResumeLink, startResumeVisit } from "@/lib/resumeLinks";
+import { visitContext } from "@/lib/visitContext";
 import ResumeView from "./ResumeView";
 import OpenBeacon from "./OpenBeacon";
 
@@ -16,15 +18,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function ForPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ForPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { slug } = await params;
   const link = await getResumeLink(slug.toLowerCase());
   if (!link) notFound();
 
+  // A pending visit, started on the server from request headers. It only
+  // counts once the page's beacon confirms a person had it on screen.
+  const visitId = await startResumeVisit(link.slug, visitContext(await headers(), await searchParams));
+
   return (
     <>
-      <ResumeView link={link} />
-      <OpenBeacon slug={link.slug} />
+      <ResumeView link={link} visitId={visitId} />
+      <OpenBeacon slug={link.slug} visitId={visitId} />
     </>
   );
 }
