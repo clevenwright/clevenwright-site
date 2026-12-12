@@ -22,17 +22,12 @@ const entries = [
   {
     year: "2022",
     role: "Senior Manager, Training Development",
-    note: "Led enablement for the organization, then led the case for AI adoption across the business.",
-  },
-  {
-    year: "2023",
-    role: "Led AI for ODP Business",
-    note: "Built the AI strategy and brought AI agents to 1,100+ people. Win rate rose 15% for the sellers using them.",
+    note: "Led enablement for the organization. From 2023, AI strategy lead for the B2B organization: proposed AI priorities, partnered with executives to choose where to focus, then drove adoption, bringing new AI tools to about 1,100 to 1,500 people.",
   },
   {
     year: "2025",
-    role: "Senior AI Business Solutions Product Manager",
-    note: "Built SKYLAR, an AI enablement solution that delivered 15 to 20 percent productivity gains.",
+    role: "Senior AI Business Solutions Product Manager, Office Depot Business",
+    note: "Ran intake and business cases for AI ideas, managed AI vendor partnerships in the US and Canada, and scaled the AI tools sellers used on $250K+ deals.",
   },
   {
     year: "2026",

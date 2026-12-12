@@ -20,8 +20,9 @@ export default function Story() {
             decides, or believes.</strong>
           </p>
           <p>
-            Inside a national enterprise, I led AI adoption across the organization and built SKYLAR, an AI
-            enablement solution that delivered 15 to 20 percent productivity gains. Then I did the thing
+            Across the B2B organization at Office Depot Business, I proposed AI priorities, partnered with
+            executives to decide where to focus, and drove adoption of what we chose, bringing about 1,100
+            to 1,500 people onto new AI tools. Then I did the thing
             25 years had prepared me for. I founded Pyrigen, a studio building AI-powered products that
             help people grow, learn, and prove what they are capable of.
           </p>
