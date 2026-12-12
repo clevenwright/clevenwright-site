@@ -19,6 +19,14 @@ export function isValidSlug(slug: string): boolean {
   return SLUG_RE.test(slug);
 }
 
+// New Supabase publishable keys (sb_publishable_...) go in the apikey header
+// only; old JWT-style anon keys also go in Authorization.
+function headersFor(key: string): Record<string, string> {
+  const h: Record<string, string> = { apikey: key, "content-type": "application/json" };
+  if (key.startsWith("eyJ")) h.authorization = `Bearer ${key}`;
+  return h;
+}
+
 function careerConfig() {
   const url = process.env.CAREER_SUPABASE_URL;
   const key = process.env.CAREER_SUPABASE_PUBLIC_KEY;
@@ -44,11 +52,7 @@ export async function getResumeLink(slug: string): Promise<ResumeLink | null> {
   try {
     const res = await fetch(`${cfg.url}/rest/v1/rpc/get_resume_link`, {
       method: "POST",
-      headers: {
-        apikey: cfg.key,
-        authorization: `Bearer ${cfg.key}`,
-        "content-type": "application/json",
-      },
+      headers: headersFor(cfg.key),
       body: JSON.stringify({ p_slug: slug }),
       cache: "no-store",
     });
@@ -74,11 +78,7 @@ export async function logResumeLinkOpen(slug: string): Promise<boolean> {
   try {
     const res = await fetch(`${cfg.url}/rest/v1/rpc/log_resume_link_open`, {
       method: "POST",
-      headers: {
-        apikey: cfg.key,
-        authorization: `Bearer ${cfg.key}`,
-        "content-type": "application/json",
-      },
+      headers: headersFor(cfg.key),
       body: JSON.stringify({ p_slug: slug }),
       cache: "no-store",
     });
