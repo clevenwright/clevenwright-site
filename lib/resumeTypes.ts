@@ -25,7 +25,15 @@ export type ResumeContent = {
   stats: { number: string; label: string }[];
   career: { role: string; company: string; years: string; line: string }[];
   credential?: string;
-  products: { name: string; line: string; url: string }[];
+  products: {
+    name: string;
+    line: string;
+    url: string;
+    logo_svg?: string;
+    accent?: string;
+    tile?: string;
+  }[];
+  studio?: { name: string; logo_svg?: string };
   contact: { phone?: string; email?: string; linkedin?: string };
   location?: string;
   lenses: Partial<Record<LensKey, Lens>>;

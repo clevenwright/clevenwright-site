@@ -9,6 +9,18 @@ import styles from "./resume.module.css";
 // "This page counts visits" stays true only while this page sets no cookies,
 // uses no browser storage and loads no analytics or third-party scripts.
 
+// Logos come only from the Career data, never from page input. They are drawn
+// as images (data URLs), so any script inside an SVG can never run.
+function svgSrc(svg?: string): string | null {
+  if (!svg || svg.length > 20000 || !/^\s*<svg[\s>]/i.test(svg)) return null;
+  const withNs = /xmlns=/.test(svg) ? svg : svg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(withNs)}`;
+}
+
+function hex(v?: string): string | undefined {
+  return v && /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : undefined;
+}
+
 export default function ResumeView({ link }: { link: ResumeLink }) {
   const { content } = link;
   const available = LENSES.filter((k) => content.lenses[k]);
@@ -139,16 +151,43 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
         {content.products.length > 0 && (
           <section className={styles.band}>
             <div className={styles.in}>
-              <h2>What I build at Pyrigen</h2>
+              <div className={styles.brand}>
+                {svgSrc(content.studio?.logo_svg) && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    className={styles.pmark}
+                    src={svgSrc(content.studio?.logo_svg) as string}
+                    alt={`${content.studio?.name ?? "Pyrigen"} logo`}
+                    width={46}
+                    height={46}
+                  />
+                )}
+                <h2>What I build at Pyrigen</h2>
+              </div>
               <p className={styles.lead}>Each one is a working product, built from the ground up. Happy to show any of them live.</p>
               <div className={styles.apps}>
-                {content.products.map((p) => (
-                  <a key={p.name} href={p.url}>
-                    <h3>{p.name}</h3>
+                {content.products.map((p) => {
+                  const logo = svgSrc(p.logo_svg);
+                  const style = {
+                    "--ac": hex(p.accent) ?? "var(--gold)",
+                    "--tb": hex(p.tile) ?? "#101826",
+                  } as React.CSSProperties;
+                  return (
+                  <a key={p.name} href={p.url} style={style}>
+                    <div className={styles.hd}>
+                      {logo && (
+                        <span className={styles.tile}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img src={logo} alt={`${p.name} logo`} width={30} height={30} />
+                        </span>
+                      )}
+                      <h3>{p.name}</h3>
+                    </div>
                     <div className={styles.domain}>{p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</div>
                     <p>{p.line}</p>
                   </a>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </section>
