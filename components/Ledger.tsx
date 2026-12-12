@@ -27,12 +27,12 @@ const entries = [
   {
     year: "2023",
     role: "Led AI for ODP Business",
-    note: "Built the AI strategy and brought AI agents to 1,100+ people. Win rate rose 15% for the sellers using them.",
+    note: "Built the AI strategy and brought new AI tools to about 1,100 to 1,500 people.",
   },
   {
     year: "2025",
     role: "Senior AI Business Solutions Product Manager",
-    note: "Built SKYLAR, an AI enablement solution that delivered 15 to 20 percent productivity gains.",
+    note: "Ran intake and business cases for AI ideas, managed AI vendor partnerships in the US and Canada, and scaled the AI tools sellers used on $250K+ deals.",
   },
   {
     year: "2026",

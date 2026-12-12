@@ -190,12 +190,12 @@ export default function Work() {
         </div>
         <div className="proof reveal">
           <div className="proof-cell">
-            <div className="proof-fig">15%</div>
-            <div className="proof-lab">Win-rate lift for the sellers using the AI agents I rolled out</div>
+            <div className="proof-fig">Week to same day</div>
+            <div className="proof-lab">Complex custom quotes, once AI agents and automations replaced back-office hand-offs</div>
           </div>
           <div className="proof-cell">
-            <div className="proof-fig">15 to 20%</div>
-            <div className="proof-lab">Productivity gains delivered by SKYLAR, the AI enablement solution I built</div>
+            <div className="proof-fig">5</div>
+            <div className="proof-lab">AI products built from the ground up at Pyrigen</div>
           </div>
           <div className="proof-cell">
             <div className="proof-fig">Front line to CEO</div>
