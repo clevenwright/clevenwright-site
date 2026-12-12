@@ -26,8 +26,8 @@ const entries = [
   },
   {
     year: "2023",
-    role: "Led AI for ODP Business",
-    note: "Built the AI strategy and brought new AI tools to about 1,100 to 1,500 people.",
+    role: "AI Strategy Lead, ODP Business",
+    note: "Strategy lead for AI, working alongside the executive team, and lead on the rollout that brought new AI tools to about 1,100 to 1,500 people.",
   },
   {
     year: "2025",
