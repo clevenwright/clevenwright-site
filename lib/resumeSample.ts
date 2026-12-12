@@ -25,8 +25,8 @@ export const SAMPLE_LINK: ResumeLink = {
       {
         years: "2025 to 2026",
         role: "Senior AI Business Solutions Product Manager",
-        company: "Office Depot Business (formerly ODP Business Solutions)",
-        line: "I had the privilege of working with the executive leadership team on the AI strategy and adoption work I led from 2023. Ran intake and business cases for AI ideas, managed AI vendor partnerships in the US and Canada, and scaled the AI tools sellers used on $250K+ deals.",
+        company: "Office Depot Business",
+        line: "AI strategy lead for the B2B organization: had the privilege of partnering with the executive leadership team on AI priorities and adoption from 2023. Ran intake and business cases for AI ideas, managed AI vendor partnerships in the US and Canada, and scaled the AI tools sellers used on $250K+ deals.",
       },
       {
         years: "2022 to 2025",
@@ -66,11 +66,11 @@ export const SAMPLE_LINK: ResumeLink = {
       leadership: {
         kick: "Executive overview",
         role: "Leader who turns new technology into results people can measure",
-        value: "25+ years at Office Depot and Office Depot Business, from the sales floor to leading B2B AI strategy, and now founder of an AI product studio.",
+        value: "25+ years at Office Depot and Office Depot Business, from the sales floor to AI strategy lead for the B2B organization, and now founder of an AI product studio.",
         heading: "How I lead",
         summary: [
           "I started in sales and spent my career on one question: what actually helps people perform better, and how do you get a whole organization to do it.",
-          "Across the B2B organization at Office Depot Business, I proposed AI priorities, partnered with executives to decide where to focus, and drove adoption of what we chose, and my team carried it into every region. I had the privilege of working with the executive leadership team to shape how the business used AI. Today I run Pyrigen, where I build AI products hands-on.",
+          "Across the B2B organization at Office Depot Business, I proposed AI priorities, partnered with executives to decide where to focus, and drove adoption of what we chose. My team carried it into every region. I had the privilege of working with the executive leadership team to shape how the business used AI. Today I run Pyrigen, where I build AI products hands-on.",
         ],
         focus: ["Transformation and change", "AI strategy and adoption", "Sales performance", "Training and enablement", "Cross-functional leadership"],
         results: [

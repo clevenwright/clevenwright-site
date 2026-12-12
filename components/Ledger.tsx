@@ -22,16 +22,11 @@ const entries = [
   {
     year: "2022",
     role: "Senior Manager, Training Development",
-    note: "Led enablement for the organization, then led the case for AI adoption across the business.",
-  },
-  {
-    year: "2023",
-    role: "AI Strategy Lead, ODP Business",
-    note: "Proposed AI priorities across the B2B organization, partnered with executives to choose where to focus, then drove adoption, bringing new AI tools to about 1,100 to 1,500 people.",
+    note: "Led enablement for the organization. From 2023, AI strategy lead for the B2B organization: proposed AI priorities, partnered with executives to choose where to focus, then drove adoption, bringing new AI tools to about 1,100 to 1,500 people.",
   },
   {
     year: "2025",
-    role: "Senior AI Business Solutions Product Manager",
+    role: "Senior AI Business Solutions Product Manager, Office Depot Business",
     note: "Ran intake and business cases for AI ideas, managed AI vendor partnerships in the US and Canada, and scaled the AI tools sellers used on $250K+ deals.",
   },
   {
