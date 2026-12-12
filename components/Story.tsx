@@ -20,8 +20,9 @@ export default function Story() {
             decides, or believes.</strong>
           </p>
           <p>
-            Inside a national enterprise, I was the strategy lead for AI adoption across the organization,
-            bringing about 1,100 to 1,500 people onto new AI tools. Then I did the thing
+            Inside a national enterprise, I partnered with executives across the B2B organization to decide
+            where AI should focus, then drove adoption of those priorities, bringing about 1,100 to 1,500
+            people onto new AI tools. Then I did the thing
             25 years had prepared me for. I founded Pyrigen, a studio building AI-powered products that
             help people grow, learn, and prove what they are capable of.
           </p>

@@ -70,7 +70,7 @@ export const SAMPLE_LINK: ResumeLink = {
         heading: "How I lead",
         summary: [
           "I started in sales and spent my career on one question: what actually helps people perform better, and how do you get a whole organization to do it.",
-          "At Office Depot Business I was the strategy lead for B2B AI, got the business aligned behind it, and my team carried it into every region. I had the privilege of working with the executive leadership team to shape how the business used AI. Today I run Pyrigen, where I build AI products hands-on.",
+          "Across the B2B organization at Office Depot Business, I proposed AI priorities, partnered with executives to decide where to focus, and drove adoption of what we chose, and my team carried it into every region. I had the privilege of working with the executive leadership team to shape how the business used AI. Today I run Pyrigen, where I build AI products hands-on.",
         ],
         focus: ["Transformation and change", "AI strategy and adoption", "Sales performance", "Training and enablement", "Cross-functional leadership"],
         results: [
