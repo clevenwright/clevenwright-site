@@ -35,7 +35,7 @@ function hex(v?: string): string | undefined {
 export default function ResumeView({ link }: { link: ResumeLink }) {
   const { content } = link;
   const linkedin = https(content.contact.linkedin);
-  const available = LENSES.filter((k) => content.lenses[k]);
+  const available = LENSES.filter((k) => content.lenses?.[k]);
   const first: LensKey = content.lenses[link.lens] ? link.lens : available[0];
   const [lensKey, setLensKey] = useState<LensKey>(first);
   const lens = content.lenses[lensKey];
