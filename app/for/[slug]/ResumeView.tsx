@@ -163,7 +163,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
             <div className={styles.links}>
               {content.contact.phone && (
                 <a href={`tel:${content.contact.phone.replace(/[^0-9+]/g, "")}`}>
-                  <small>Cell</small>
+                  <small>Phone</small>
                   {content.contact.phone}
                 </a>
               )}
