@@ -11,7 +11,9 @@ import { LENSES, type LensKey, type ResumeContent, type ResumeLink } from "./res
 export { LENSES, LENS_LABELS } from "./resumeTypes";
 export type { Lens, LensKey, ResumeContent, ResumeLink } from "./resumeTypes";
 
-const SLUG_RE = /^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/;
+// Same rule the Career functions check inside themselves (Security): 3 to 60
+// characters, lowercase letters, digits and hyphens.
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{1,58}[a-z0-9]$/;
 
 export function isValidSlug(slug: string): boolean {
   return SLUG_RE.test(slug);
