@@ -5,20 +5,9 @@ import { useState } from "react";
 import { LENSES, LENS_LABELS, type LensKey, type ResumeLink } from "@/lib/resumeTypes";
 import styles from "./resume.module.css";
 
-// Page lines from Legal (END-LEG-GTM-1237). They stay true only while this
-// page sets no cookies, uses no browser storage, loads no analytics or
-// third-party scripts, and the open report carries just the link name.
-const PUBLIC_EMAIL = "cwright@pyrigen.com";
-
-function privacyNote(greeting?: string | null): string {
-  const first = greeting?.trim().split(/\s+/)[0];
-  const made = first ? `Made for ${first}. ` : "";
-  return (
-    `${made}When this page is opened, Cleven gets a note with the date and time so he can follow up. ` +
-    `This page uses no cookies or tracking tools and collects nothing else about you. ` +
-    `Questions, or want this page taken down? Email `
-  );
-}
+// Footer per Cleven (12:37 CT 12 Dec): a plain owner line and one short note.
+// "This page counts visits" stays true only while this page sets no cookies,
+// uses no browser storage and loads no analytics or third-party scripts.
 
 export default function ResumeView({ link }: { link: ResumeLink }) {
   const { content } = link;
@@ -63,7 +52,6 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
         <section className={styles.hero}>
           <div className={styles.heroIn}>
             <div className={styles.heroText}>
-              {link.greeting && <p className={styles.greet}>Prepared for {link.greeting}</p>}
               <p className={styles.kick}>{lens.kick}</p>
               <h1>Cleven Wright</h1>
               <p className={styles.role}>{lens.role}</p>
@@ -198,17 +186,14 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
 
       <footer className={styles.foot}>
         <div className={styles.footIn}>
-          <Link href="/" className={styles.back}>
-            &larr; Back to clevenwright.com
-          </Link>
           <span>
-            Cleven Wright{content.location ? ` · ${content.location}` : ""}
+            &copy; 2026 Cleven Wright &middot;{" "}
+            <Link href="/" className={styles.back}>
+              clevenwright.com
+            </Link>
           </span>
+          <span>This page counts visits.</span>
         </div>
-        <p className={styles.privacy}>
-          {privacyNote(link.greeting)}
-          <a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>.
-        </p>
       </footer>
     </div>
   );

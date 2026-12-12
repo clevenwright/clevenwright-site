@@ -7,7 +7,7 @@ export const SAMPLE_LINK: ResumeLink = {
   slug: "preview-test",
   label: "Preview test",
   lens: "leadership",
-  greeting: "Preview test",
+  greeting: null,
   content: {
     stats: [
       { number: "15%", label: "higher win rate on $250K+ deals for 300 to 400 sellers" },
