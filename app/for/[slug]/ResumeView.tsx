@@ -85,7 +85,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                   Contact Cleven
                 </a>
                 {linkedin && (
-                  <a className={styles.btnGhost} href={linkedin}>
+                  <a className={styles.btnGhost} href={linkedin} target="_blank" rel="noopener noreferrer">
                     LinkedIn
                   </a>
                 )}
@@ -186,7 +186,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                     "--tb": hex(p.tile) ?? "#101826",
                   } as React.CSSProperties;
                   return (
-                  <a key={p.name} href={url} style={style}>
+                  <a key={p.name} href={url} style={style} target="_blank" rel="noopener noreferrer">
                     <div className={styles.hd}>
                       {logo && (
                         <span className={styles.tile}>
@@ -226,7 +226,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                 </a>
               )}
               {linkedin && (
-                <a href={linkedin}>
+                <a href={linkedin} target="_blank" rel="noopener noreferrer">
                   <small>LinkedIn</small>
                   {linkedin.replace(/^https?:\/\/(www\.)?/, "")}
                 </a>
