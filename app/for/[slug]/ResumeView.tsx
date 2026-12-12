@@ -17,12 +17,24 @@ function svgSrc(svg?: string): string | null {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(withNs)}`;
 }
 
+// Links from the data must be https (Security, END-SEC-GTM-1313), so a bad
+// row can never put a javascript: link on the page.
+function https(u?: string): string | undefined {
+  if (!u) return undefined;
+  try {
+    return new URL(u).protocol === "https:" ? u : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 function hex(v?: string): string | undefined {
   return v && /^#[0-9a-fA-F]{3,8}$/.test(v) ? v : undefined;
 }
 
 export default function ResumeView({ link }: { link: ResumeLink }) {
   const { content } = link;
+  const linkedin = https(content.contact.linkedin);
   const available = LENSES.filter((k) => content.lenses[k]);
   const first: LensKey = content.lenses[link.lens] ? link.lens : available[0];
   const [lensKey, setLensKey] = useState<LensKey>(first);
@@ -72,8 +84,8 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                 <a className={styles.btnGold} href="#contact">
                   Contact Cleven
                 </a>
-                {content.contact.linkedin && (
-                  <a className={styles.btnGhost} href={content.contact.linkedin}>
+                {linkedin && (
+                  <a className={styles.btnGhost} href={linkedin}>
                     LinkedIn
                   </a>
                 )}
@@ -168,12 +180,13 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
               <div className={styles.apps}>
                 {content.products.map((p) => {
                   const logo = svgSrc(p.logo_svg);
+                  const url = https(p.url);
                   const style = {
                     "--ac": hex(p.accent) ?? "var(--gold)",
                     "--tb": hex(p.tile) ?? "#101826",
                   } as React.CSSProperties;
                   return (
-                  <a key={p.name} href={p.url} style={style}>
+                  <a key={p.name} href={url} style={style}>
                     <div className={styles.hd}>
                       {logo && (
                         <span className={styles.tile}>
@@ -183,7 +196,7 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                       )}
                       <h3>{p.name}</h3>
                     </div>
-                    <div className={styles.domain}>{p.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</div>
+                    <div className={styles.domain}>{(url ?? "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</div>
                     <p>{p.line}</p>
                   </a>
                   );
@@ -212,10 +225,10 @@ export default function ResumeView({ link }: { link: ResumeLink }) {
                   {content.contact.email}
                 </a>
               )}
-              {content.contact.linkedin && (
-                <a href={content.contact.linkedin}>
+              {linkedin && (
+                <a href={linkedin}>
                   <small>LinkedIn</small>
-                  {content.contact.linkedin.replace(/^https?:\/\/(www\.)?/, "")}
+                  {linkedin.replace(/^https?:\/\/(www\.)?/, "")}
                 </a>
               )}
             </div>
