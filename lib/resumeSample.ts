@@ -56,6 +56,7 @@ export const SAMPLE_LINK: ResumeLink = {
       { name: "LoudPorch", url: "https://loudporch.com", line: "A browser studio for live interviews, panels and podcasts, with full-quality recording for every guest." },
     ],
     contact: {
+      phone: "405-609-7321",
       email: "cwright@pyrigen.com",
       linkedin: "https://www.linkedin.com/in/cleven-wright",
     },
