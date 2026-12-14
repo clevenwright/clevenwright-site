@@ -1,6 +1,7 @@
 // Wisebearing section for clevenwright.com. Same wording as the pyrigen.com section that Legal
 // (END-LEG-GTM-0849) and Security (END-SEC-GTM-0847, final END-SEC-GTM-0857) passed; card 6 uses
 // Security's fallback line. Cleven asked for it here at 05:52 CT 14 Dec ("And Cleveland Wright dot com").
+// Legal END-LEG-GTM-0600: 'how we work at Pyrigen' on this personal site.
 // Mockup: made-up names and tiles only, a plain face outline, never Apple's Face ID glyph or any logo.
 
 const GOLD = "var(--gold)";
@@ -139,8 +140,8 @@ export default function Wisebearing() {
 
         <div className="prose reveal" style={{ marginTop: 48 }}>
           <p>
-            Wisebearing is not for sale. It is how we work, and it is the same thinking we bring when we build custom
-            agentic AI for other companies.
+            Wisebearing is not for sale. It is how we work at Pyrigen, and it is the same thinking we bring when we build
+            custom agentic AI for other companies.
           </p>
           <p>
             <a href="https://www.pyrigen.com/meet" target="_blank" rel="noopener noreferrer" style={{ color: GOLD }}>
