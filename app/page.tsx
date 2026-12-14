@@ -7,6 +7,7 @@ import ScrollEffects from "@/components/ScrollEffects";
 import SpeakingBand from "@/components/SpeakingBand";
 import Spine from "@/components/Spine";
 import Story from "@/components/Story";
+import Wisebearing from "@/components/Wisebearing";
 import Work from "@/components/Work";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
       <Hero />
       <Story />
       <Work />
+      <Wisebearing />
       <SpeakingBand />
       <Doors />
       <Contact />
