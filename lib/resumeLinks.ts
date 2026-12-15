@@ -116,3 +116,67 @@ export async function logResumeLinkOpen(slug: string): Promise<boolean> {
     return false;
   }
 }
+
+// ---- Visit tracking v2 (Security END-SEC-GTM-1454; names per END-GTM-CAR-1456,
+// confirm against Career's final SQL). Until the Career functions exist,
+// startResumeVisit returns null and the page falls back to the v1 open count.
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ITEM_RE = /^[A-Za-z0-9 ._-]{1,60}$/;
+
+export function isVisitId(v: unknown): v is string {
+  return typeof v === "string" && UUID_RE.test(v);
+}
+
+export function isItem(v: unknown): v is string {
+  return typeof v === "string" && ITEM_RE.test(v);
+}
+
+async function rpc(name: string, body: Record<string, unknown>): Promise<Response | null> {
+  const cfg = careerConfig();
+  if (!cfg) return null;
+  try {
+    return await fetch(`${cfg.url}/rest/v1/rpc/${name}`, {
+      method: "POST",
+      headers: headersFor(cfg.key),
+      body: JSON.stringify(body),
+      cache: "no-store",
+    });
+  } catch {
+    return null;
+  }
+}
+
+export async function startResumeVisit(slug: string, ctx: import("./visitContext").VisitContext): Promise<string | null> {
+  if (!isValidSlug(slug)) return null;
+  const res = await rpc("start_resume_visit", {
+    p_slug: slug,
+    p_referrer: ctx.referrer,
+    p_device: ctx.device,
+    p_country: ctx.country,
+    p_region: ctx.region,
+    p_utm_source: ctx.utmSource,
+    p_utm_campaign: ctx.utmCampaign,
+  });
+  if (!res || !res.ok) return null;
+  try {
+    const id = await res.json();
+    return isVisitId(id) ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+export async function confirmResumeVisit(slug: string, visitId: string): Promise<void> {
+  if (isValidSlug(slug) && isVisitId(visitId)) await rpc("confirm_resume_visit", { p_slug: slug, p_visit_id: visitId });
+}
+
+export async function leaveResumeVisit(slug: string, visitId: string, seconds: number): Promise<void> {
+  const s = Math.max(0, Math.min(3600, Math.round(Number(seconds) || 0)));
+  if (isValidSlug(slug) && isVisitId(visitId)) await rpc("leave_resume_visit", { p_slug: slug, p_visit_id: visitId, p_seconds: s });
+}
+
+export async function logResumeClick(slug: string, visitId: string, item: string): Promise<void> {
+  if (isValidSlug(slug) && isVisitId(visitId) && isItem(item))
+    await rpc("log_resume_click", { p_slug: slug, p_visit_id: visitId, p_item: item });
+}
