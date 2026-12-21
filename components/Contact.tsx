@@ -10,9 +10,15 @@ export default function Contact() {
               Whether you are investing, building, or looking for a partner who has actually done it, I would like to hear from you.
             </p>
           </div>
-          <a href="mailto:hello@pyrigen.com" className="btn btn-primary">
-            hello@pyrigen.com
-          </a>
+          <div className="contact-actions">
+            <a href="tel:+14694096061" className="btn btn-primary">
+              Call (469) 409-6061
+            </a>
+            <a href="mailto:hello@pyrigen.com" className="btn btn-ghost">
+              hello@pyrigen.com
+            </a>
+          </div>
+          <p className="contact-note">Pyrigen&rsquo;s main line. Ask for Cleven.</p>
           <div className="links">
             <a href="https://www.linkedin.com/in/cleven-wright" target="_blank" rel="noopener noreferrer">
               LinkedIn

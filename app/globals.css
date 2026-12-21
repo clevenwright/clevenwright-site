@@ -612,6 +612,20 @@ h2 {
   margin: 0 auto 42px;
 }
 
+.contact-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.contact-note {
+  font-family: var(--font-poppins), sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
 .links {
   display: flex;
   gap: 32px;
